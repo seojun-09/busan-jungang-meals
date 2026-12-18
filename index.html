@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf8f1">
+  <title>부산중앙고등학교 급식</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <p class="school">부산중앙고등학교</p>
+      <h1>급식 식단표</h1>
+      <p class="intro">날짜를 선택하면 그날의 급식을 볼 수 있어요.</p>
+      <div class="tray" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </header>
+
+    <form class="date-panel" id="date-form">
+      <label for="meal-date">조회 날짜</label>
+      <div class="date-controls">
+        <button type="button" class="arrow" id="previous" aria-label="이전 날짜">‹</button>
+        <input type="date" id="meal-date" name="date" min="0001-01-01" max="9999-12-31" required>
+        <button type="button" class="arrow" id="next" aria-label="다음 날짜">›</button>
+        <button type="button" class="today" id="today">오늘</button>
+        <button type="submit" class="submit">급식 조회</button>
+      </div>
+    </form>
+
+    <section class="results" aria-labelledby="result-date">
+      <h2 id="result-date">급식 안내</h2>
+      <p id="status" role="status" aria-live="polite"></p>
+      <div id="meals" class="meal-grid"></div>
+    </section>
+
+    <details class="allergens">
+      <summary>알레르기 번호 안내</summary>
+      <ol>
+        <li>난류</li><li>우유</li><li>메밀</li><li>땅콩</li><li>대두</li><li>밀</li>
+        <li>고등어</li><li>게</li><li>새우</li><li>돼지고기</li><li>복숭아</li><li>토마토</li>
+        <li>아황산류</li><li>호두</li><li>닭고기</li><li>쇠고기</li><li>오징어</li>
+        <li>조개류(굴, 전복, 홍합 포함)</li><li>잣</li>
+      </ol>
+    </details>
+    <footer>자료 제공 · <a href="https://open.neis.go.kr/portal/data/service/selectServicePage.do?infId=OPEN17320190722180924242823&amp;infSeq=1">나이스 교육정보 개방 포털</a></footer>
+  </main>
+</body>
+</html>

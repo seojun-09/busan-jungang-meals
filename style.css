@@ -1,0 +1,103 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, 'Malgun Gothic', sans-serif;
+  color: #233c32;
+  background: #faf8f1;
+  --green: #233c32;
+  --muted: #53675b;
+  --line: #dddcd0;
+  --paper: #fffdf7;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input { font: inherit; }
+button, summary { cursor: pointer; }
+button:disabled { cursor: default; opacity: .45; }
+:focus-visible { outline: 3px solid #a05227; outline-offset: 3px; }
+[hidden], #status:empty, .meal-grid:empty { display: none; }
+
+.page { width: min(100% - 36px, 920px); margin: 46px auto 0; }
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 250px;
+  padding: 48px;
+  border-radius: 26px;
+  background: #233c32;
+  color: #fffdf3;
+}
+.school { margin: 0 0 12px; color: #f3cd8e; font-size: .94rem; font-weight: 750; }
+h1 { margin: 0; font-size: clamp(2.6rem, 7vw, 4.5rem); line-height: 1.09; letter-spacing: -.075em; }
+.intro { margin: 18px 0 0; line-height: 1.65; color: #e1e9dd; }
+.tray {
+  position: absolute;
+  z-index: -1;
+  right: -24px;
+  top: 7px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  grid-template-rows: 1fr 1.25fr;
+  gap: 12px;
+  width: 300px;
+  height: 242px;
+  padding: 16px;
+  transform: rotate(-19deg);
+  border-radius: 32px;
+  background: #d6dcaa;
+  opacity: .92;
+}
+.tray i { display: block; border-radius: 18px; background: #f3cd8e; }
+.tray i:nth-child(1) { grid-row: span 2; background: #fff3d8; }
+.tray i:nth-child(2) { background: #bf7559; }
+.tray i:nth-child(4) { grid-column: span 2; background: #7c9a72; }
+
+.date-panel {
+  margin-top: 20px;
+  padding: 20px 24px 24px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.date-panel label { display: block; margin-bottom: 10px; font-size: .89rem; font-weight: 750; }
+.date-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.date-controls > * { min-height: 46px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--green); }
+.date-controls > :hover:not(:disabled) { border-color: #718877; }
+.date-controls input { min-width: 0; padding: 0 11px; }
+.arrow { flex: 0 0 44px; padding: 0; font-size: 1.5rem; line-height: 1; }
+.today, .submit { padding: 0 15px; font-size: .92rem; font-weight: 750; }
+.date-controls .submit { background: var(--green); border-color: var(--green); color: #fffdf3; }
+.date-controls .submit:hover { background: #3d5a49; }
+
+.results { margin: 30px 0 20px; }
+h2 { margin: 0 0 14px; font-size: clamp(1.2rem, 3vw, 1.65rem); letter-spacing: -.045em; }
+#status { margin: 0; padding: 22px; border: 1px dashed #b5b9a7; border-radius: 15px; color: var(--muted); }
+.meal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; align-items: start; }
+.meal-card { padding: 22px; border: 1px solid var(--line); background: var(--paper); border-radius: 16px; overflow-wrap: anywhere; }
+.meal-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+h3 { margin: 0; font-size: 1.35rem; letter-spacing: -.05em; }
+.calories { padding: 5px 9px; border-radius: 6px; background: #f4e7cb; color: #6b471d; font-size: .83rem; font-weight: 750; white-space: nowrap; }
+.menu, .detail-list { list-style: none; padding: 0; }
+.menu { margin: 14px 0; }
+.menu li { padding: 8px 0; border-bottom: 1px solid #eeece4; line-height: 1.5; }
+.menu li:last-child { border-bottom: 0; }
+.meal-card details + details { margin-top: 4px; }
+summary { padding: 8px 0; font-weight: 720; }
+.detail-list { margin: 3px 0 10px; color: var(--muted); font-size: .9rem; line-height: 1.7; }
+.allergens { padding: 8px 22px; border: 1px solid var(--line); border-radius: 14px; }
+.allergens ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); gap: 6px 24px; padding-left: 23px; color: var(--muted); font-size: .9rem; }
+footer { margin-top: 24px; padding-bottom: 28px; color: var(--muted); font-size: .85rem; }
+footer a { color: inherit; text-underline-offset: 3px; }
+
+@media (max-width: 680px) {
+  .page { margin-top: 18px; }
+  .hero { min-height: 215px; padding: 30px 25px; }
+  .tray { right: -147px; top: 28px; opacity: .23; }
+  .intro { max-width: 28ch; }
+  .date-panel { padding: 15px; }
+}
+@media (max-width: 460px) {
+  .date-controls { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; }
+  .submit { grid-column: span 2; }
+}
